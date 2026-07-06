@@ -1,0 +1,10 @@
+langgraph
+langchain
+langchain-anthropic
+tavily-python
+fastapi
+uvicorn
+beautifulsoup4
+requests
+mem0ai
+python-dotenv

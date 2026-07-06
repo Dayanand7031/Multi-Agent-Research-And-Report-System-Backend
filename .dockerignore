@@ -1,0 +1,6 @@
+env/
+__pycache__/
+.git/
+.vscode/
+*.pyc
+generated_reports/
