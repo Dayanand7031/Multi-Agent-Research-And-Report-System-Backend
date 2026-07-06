@@ -14,7 +14,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://multi-agent-research-and-report-sys.vercel.app/"
+        "https://multi-agent-research-and-report-sys.vercel.app"
+       
     ],
     allow_credentials=True,
     allow_methods=["*"],
