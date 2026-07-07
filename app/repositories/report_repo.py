@@ -1,6 +1,7 @@
 from app.models.report import ResearchReport
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
+from app.utils.pdf_generator import create_pdf
 
 def create_report(
     db: Session,
@@ -78,6 +79,26 @@ def delete_report(
     return report
 
 
+# def approve_report(db, report_id: str):
+
+#     report = (
+#         db.query(ResearchReport)
+#         .filter(
+#             ResearchReport.report_id == report_id
+#         )
+#         .first()
+#     )
+
+#     if report is None:
+#         return None
+
+#     report.approved = True
+
+#     db.commit()
+#     db.refresh(report)
+
+#     return report
+
 def approve_report(db, report_id: str):
 
     report = (
@@ -91,7 +112,17 @@ def approve_report(db, report_id: str):
     if report is None:
         return None
 
+    # Mark approved
     report.approved = True
+
+    # Generate PDF
+    pdf_path = create_pdf(
+        report.report,
+        report.report_id
+    )
+
+    # Save path
+    report.pdf_path = pdf_path
 
     db.commit()
     db.refresh(report)
