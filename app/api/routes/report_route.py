@@ -20,25 +20,50 @@ router = APIRouter(
 
 
 
+# @router.get("/")
+# def fetch_all_reports(
+#     db: Session = Depends(get_db)
+# ):
+
+#     reports = get_all_reports(db)
+
+#     return [
+#         {
+#             "report_id": report.report_id,
+#             "topic": report.topic,
+#             "approved": report.approved,
+#             "created_at": report.created_at,
+#             "quality": report.report_metadata.get(
+#                 "quality"
+#             ),
+#         }
+#         for report in reports
+#     ]
+
 @router.get("/")
 def fetch_all_reports(
     db: Session = Depends(get_db)
 ):
+    try:
 
-    reports = get_all_reports(db)
+        reports = get_all_reports(db)
 
-    return [
-        {
-            "report_id": report.report_id,
-            "topic": report.topic,
-            "approved": report.approved,
-            "created_at": report.created_at,
-            "quality": report.report_metadata.get(
-                "quality"
-            ),
-        }
-        for report in reports
-    ]
+        return [
+            {
+                "report_id": report.report_id,
+                "topic": report.topic,
+                "approved": report.approved,
+                "created_at": report.created_at,
+                "quality": report.report_metadata.get("quality"),
+            }
+            for report in reports
+        ]
+
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=str(e)
+        )
 
 
 @router.patch("/{report_id}/approve")
